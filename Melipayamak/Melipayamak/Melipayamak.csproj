@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+
+	<PackageId>Melipayamak</PackageId>
+	<Version>2.1.7</Version>
+	<Authors>Amirhossein Mehrvarzi</Authors>
+	<Company>Melipayamak</Company>
+	<Description>A .NET SDK for interacting with the Melipayamak SMS API.</Description>
+	<PackageTags>sms;payamakpanel;melipayamak;api;sms-sdk</PackageTags>
+
+	<PackageLicenseExpression>MIT</PackageLicenseExpression>
+	<RepositoryUrl>https://github.com/Melipayamak/melipayamak-Csharp</RepositoryUrl>
+	<PackageProjectUrl>https://github.com/Melipayamak/melipayamak-Csharp</PackageProjectUrl>
+	<PackageReleaseNotes>v2 release. Supports new methods.</PackageReleaseNotes>
+
+	<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="11.0.0" />
+  </ItemGroup>
+
+</Project>
