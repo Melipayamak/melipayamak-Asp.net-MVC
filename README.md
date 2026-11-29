@@ -1,6 +1,11 @@
-# melipayamak Asp.net MVC
+# melipayamak Csharp(C#)
 
-<div dir='rtl'>
+
+![.NET](https://img.shields.io/badge/Standard-2.1-512BD4?logo=dotnet&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Status](https://img.shields.io/badge/Status-Stable-brightgreen)
+![NuGet](https://img.shields.io/nuget/v/melipayamak)
+![NuGet Downloads](https://img.shields.io/nuget/dt/melipayamak)
 
 ### معرفی وب سرویس ملی پیامک
 ملی پیامک یک وب سرویس کامل برای ارسال و دریافت پیامک و پیامک صوتی و مدیریت کامل خدمات دیگر است که براحتی میتوانید از آن استفاده کنید.
@@ -9,96 +14,63 @@
 
 ### نصب
 
-<p>قبل از نصب نیاز به ثبت نام در سایت ملی پیامک دارید.</p>
+قبل از نصب نیاز به ثبت نام در سایت ملی پیامک دارید.
 
 [**ثبت نام به همراه دریافت 200 پیامک هدیه جهت تست وبسرویس**](http://www.melipayamak.com/)
 
 پس از ثبت نام، وب سرویس‌های ملی پیامک را از طریق آدرسهای زیر به عنوان **Service Reference** به پروژه خود اضافه کنید.
 
-</div>
-
-<div dir='rtl'>
   
 #### وب سرویس ارسال پیام
-
-</div>
 
 > [api.payamak-panel.com/post/Send.asmx](http://api.payamak-panel.com/post/Send.asmx)
 
 
-<div dir='rtl'>
-  
 #### وب سرویس دریافت پیام
-
-</div>
 
 > [api.payamak-panel.com/post/receive.asmx](http://api.payamak-panel.com/post/receive.asmx)
 
 
-<div dir='rtl'>
-  
 #### وب سرویس مدیریت مخاطبین
-
-</div>
 
 > [api.payamak-panel.com/post/contacts.asmx](http://api.payamak-panel.com/post/contacts.asmx)
 
 > [api.payamak-panel.com/post/Actions.asmx](http://api.payamak-panel.com/post/Actions.asmx)
 
-<div dir='rtl'>
   
 #### وب سرویس ارسال زماندار
 
-</div>
 
 > [api.payamak-panel.com/post/Schedule.asmx](http://api.payamak-panel.com/post/Schedule.asmx)
 
 
-<div dir='rtl'>
-  
 #### وب سرویس پشتیبانی کاربران
 
-</div>
 
 > [api.payamak-panel.com/post/Tickets.asmx](http://api.payamak-panel.com/post/Tickets.asmx)
 
 
-<div dir='rtl'>
   
 #### وب سرویس مدیریت کاربران
 
-</div>
 
 > [api.payamak-panel.com/post/Users.asmx](http://api.payamak-panel.com/post/Users.asmx)
 
-
-<div dir='rtl'>
   
 #### وب سرویس ارسال صوتی
 
-</div>
-
 > [api.payamak-panel.com/post/Voice.asmx](http://api.payamak-panel.com/post/Voice.asmx)
 
-
-<div dir='rtl'>
+شما می توانید از طریق [Nuget](https://www.nuget.org/packages/Melipayamak/) نیز وب سرویس ملی پیامک را به پروزه خود اضافه نمایید :
   
-شما می توانید از طریق [Nuget](https://www.nuget.org/packages/Melipayamak.RestClient/) نیز وب سرویس ملی پیامک را به پروزه خود اضافه نمایید :
-  
-</div>
 
 ```
-Install-Package Melipayamak.RestClient -Version 1.0.0
+Install-Package Melipayamak -Version 2.1.7
 ```
-
-<div dir='rtl'>
   
 #### نحوه استفاده
 
-نمونه کد سی شارپ برای ارسال پیامک به صورت زیر است که شما می توانید در پیکرۀ Controller های برنامه خود از آنها استفاده کنید
-شما می توانید به طور دلخواه از فرم Asynchron این متدها هرکجا لازم شد استفاده کنید
-
-</div>
+نمونه کد برای ارسال پیامک
 
 
 
@@ -111,36 +83,32 @@ const string text = "تست وب سرویس ملی پیامک";
 const bool isFlash = false;
 SendSoapClient soapClient = new SendSoapClient();
 soapClient.SendSimpleSMS2(username, password, to, from, text, isFlash);
-//یا برای ارسال به مجموعه ای از مخاطبین
+// یا برای ارسال به مجموعه ای از مخاطبین
 soapClient.SendSimpleSMS(username, password, new string[] { to }, from, text, isFlash);
 ```
 
-<div dir='rtl'>
-
 از آنجا که وب سرویس ملی پیامک تنها محدود به ارسال پیامک نیست شما از طریق زیر میتوانید به وب سرویس ها دسترسی کامل داشته باشید:
-</div>
 
 ```js
-// وب سرویس پیامک
+
 RestClient restClient = new RestClient(username, password);
 SendSoapClient soapClient = new SendSoapClient();
 // وب سرویس تیکت پشتیبانی
 TicketsSoapClient ticketSoapClient = new TicketsSoapClient();
 // وب سرویس برای مدیریت کامل  ارسال انبوه پیامک
 ActionsSoapClient actionSoapClient = new ActionsSoapClient();
-//وب سرویس کاربران
+// وب سرویس کاربران
 UsersSoapClient usersSoapClient = new UsersSoapClient();
-//وب سرویس دفترچه تلفن
+// وب سرویس دفترچه تلفن
 ContactsSoapClient contactSoapClient = new ContactsSoapClient();
-//وب سرویس زمان بندی
+// وب سرویس زمان بندی
 ScheduleSoapClient scheduleSoapClient = new ScheduleSoapClient();
-//وب سرویس پیام صوتی
+// وب سرویس پیام صوتی
 VoiceSoapClient voiceSoapClient = new VoiceSoapClient();
-//وب سرویس دریافت
+// وب سرویس دریافت
 ReceiveSoapClient receiveSoapClient = new ReceiveSoapClient();
 ```
 
-<div dir='rtl'>
   
 #### تفاوت های وب سرویس پیامک rest و soap
 
@@ -163,7 +131,6 @@ ReceiveSoapClient receiveSoapClient = new ReceiveSoapClient();
 
 متد های وب سرویس:
 
-</div>
 
 #### ارسال
 
@@ -171,12 +138,9 @@ ReceiveSoapClient receiveSoapClient = new ReceiveSoapClient();
 restClient.Send(to, from, text, isFlash);
 soapClient.SendSimpleSMS(username, password, new string[] { to }, from, text, isFlash);
 ```
-<div dir='rtl'>
-  در آرگومان سوم روش soap میتوانید از هر تعداد مخاطب به عنوان آرایه استفاده کنید
-</div>
+در آرگومان سوم روش soap میتوانید از هر تعداد مخاطب به عنوان آرایه استفاده کنید
 
 #### ارسال از خط خدماتی اشتراکی
-
 ```js
 restClient.SendByBaseNumber(text, to, bodyId);
 soapClient.SendByBaseNumber2(username, password, text, to, bodyId);
@@ -196,7 +160,7 @@ restClient.GetMessages(location, index, count, from);
 soapClient.getMessages(username, password, location, from, index, count);
 // جهت دریافت به صورت رشته ای
 receiveSoapClient.GetMessagesByDate(username, password, location, from, index, count, dateFrom, dateTo);
-//جهت دریافت بر اساس تاریخ
+// جهت دریافت بر اساس تاریخ
 receiveSoapClient.GetUsersMessagesByDate(username, password, location, from, index, count, dateFrom, dateTo);
 // جهت دریافت پیام های کاربران بر اساس تاریخ 
 ```
@@ -253,7 +217,7 @@ scheduleSoapClient.AddMultipleSchedule(username, password, to[], from, text[], i
 
 #### ارسال سررسید
 ```js
-scheduleSoapClient.AddNewUsance(username, password, to, from, text, isflash, scheduleStartDateTime, countRepeat, scheduleEndDateTime, periodType);
+scheduleSoapClient.AddUsance(username, password, to, from, text, isflash, scheduleStartDateTime, repeatAfterDays, scheduleEndDateTime);
 ```
 
 #### مشاهده وضعیت ارسال زماندار
@@ -267,11 +231,9 @@ scheduleSoapClient.RemoveSchedule(username, password, schId);
 ```
 
 
-<div dir='rtl'>
 
 ### وب سرویس پیامک صوتی
 
-</div>
 
 ####  ارسال پیامک همراه با تماس صوتی
 ```js
@@ -303,11 +265,9 @@ voiceSoapClient.SendBulkVoiceSMS(username, password, title, fileId, receivers, D
 voiceSoapClient.UploadVoiceFile(username, password, title, file);
 ```
 
-<div dir='rtl'>
   
 ### وب سرویس ارسال انبوه/منطقه ای
 
-</div>
 
 #### دریافت شناسه شاخه های بانک شماره
 ```js
@@ -377,11 +337,9 @@ actionSoapClient.SendMultipleSMS(username, password, to[], from, text[], isflash
 ```js
 actionSoapClient.UpdateBulkDelivery(username, password, bulkId);
 ```
-<div dir='rtl'>
   
 ### وب سرویس تیکت
 
-</div>
 
 #### ثبت تیکت جدید
 ```js
@@ -414,11 +372,9 @@ ticketSoapClient.GetSentTicketsCount(username, password, ticketType);
 ```js
 ticketSoapClient.ResponseTicket(username, password, ticketId, type, content, alertWithSms);
 ```
-<div dir='rtl'>
   
 ### وب سرویس دفترچه تلفن
 
-</div>
 
 #### اضافه کردن گروه جدید
 ```js
@@ -458,11 +414,9 @@ contactsSoapClient.RemoveContact(username, password, mobilenumber);
 contactsSoapClient.GetContactEvents(username, password, contactId);
 ```
 
-<div dir='rtl'>
 
 ### وب سرویس کاربران
 
-</div>
 
 #### ثبت فیش واریزی
 ```js
