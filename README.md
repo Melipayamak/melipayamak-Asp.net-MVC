@@ -25,11 +25,9 @@
 
 > [api.payamak-panel.com/post/Send.asmx](http://api.payamak-panel.com/post/Send.asmx)
 
-
 #### وب سرویس دریافت پیام
 
 > [api.payamak-panel.com/post/receive.asmx](http://api.payamak-panel.com/post/receive.asmx)
-
 
 #### وب سرویس مدیریت مخاطبین
 
@@ -37,32 +35,36 @@
 
 > [api.payamak-panel.com/post/Actions.asmx](http://api.payamak-panel.com/post/Actions.asmx)
 
-  
 #### وب سرویس ارسال زماندار
-
 
 > [api.payamak-panel.com/post/Schedule.asmx](http://api.payamak-panel.com/post/Schedule.asmx)
 
-
 #### وب سرویس پشتیبانی کاربران
 
-
 > [api.payamak-panel.com/post/Tickets.asmx](http://api.payamak-panel.com/post/Tickets.asmx)
-
-
   
 #### وب سرویس مدیریت کاربران
 
-
 > [api.payamak-panel.com/post/Users.asmx](http://api.payamak-panel.com/post/Users.asmx)
-
   
 #### وب سرویس ارسال صوتی
 
 > [api.payamak-panel.com/post/Voice.asmx](http://api.payamak-panel.com/post/Voice.asmx)
+  
+#### وب سرویس هوشمند
+
+> [api.payamak-panel.com/post/Smartsms.asmx](https://api.payamak-panel.com/post/Smartsms.asmx)
+
+#### وب سرویس عملیات دسته‌ای
+
+> [api.payamak-panel.com/post/newbulks.asmx](https://api.payamak-panel.com/post/newbulks.asmx)
+
+#### وب سرویس لیست سیاه
+
+> [api.payamak-panel.com/post/blacklist.asmx](https://api.payamak-panel.com/post/blacklist.asmx)
+
 
 شما می توانید از طریق [Nuget](https://www.nuget.org/packages/Melipayamak/) نیز وب سرویس ملی پیامک را به پروزه خود اضافه نمایید :
-  
 
 ```
 Install-Package Melipayamak -Version 2.1.7
